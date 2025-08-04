@@ -1,0 +1,131 @@
+{% extends 'file_viewer/base.html' %}
+{% load static %}
+
+{% block title %}Home - File Viewer{% endblock %}
+
+{% block content %}
+<!-- CSRF Token for JavaScript -->
+<meta name="csrf-token" content="{{ csrf_token }}">
+{% csrf_token %}
+
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 text-primary mb-3">
+                <i class="bi bi-file-earmark-text me-3"></i>File Viewer
+            </h1>
+            <p class="lead text-muted">Select and view your text files with ease</p>
+        </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient-primary text-white py-3">
+                    <h4 class="mb-0">
+                        <i class="bi bi-folder2-open me-2"></i>File Selection
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label for="fileSelect" class="form-label fw-semibold">
+                                <i class="bi bi-file-text me-1"></i>Choose a text file:
+                            </label>
+                            <select class="form-select form-select-lg" id="fileSelect">
+                                <option value="">-- Select a file --</option>
+                            </select>
+                            <div class="form-text">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Files will be searched locally first, then on Google Drive if needed.
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button id="viewBtn" class="btn btn-success btn-lg w-100 shadow-sm" disabled>
+                                <i class="bi bi-eye me-2"></i>View File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Cards -->
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card text-center border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-hdd text-primary" style="font-size: 2rem;"></i>
+                    <h5 class="card-title mt-2">Local Files</h5>
+                    <p class="card-text text-muted">Files stored on your computer will open in Notepad</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-cloud text-info" style="font-size: 2rem;"></i>
+                    <h5 class="card-title mt-2">Cloud Storage</h5>
+                    <p class="card-text text-muted">Files not found locally can be downloaded from Google Drive</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-shield-check text-success" style="font-size: 2rem;"></i>
+                    <h5 class="card-title mt-2">Secure Access</h5>
+                    <p class="card-text text-muted">Safe and secure file access with proper validation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for file not found -->
+<div class="modal fade" id="fileNotFoundModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title">
+                    <i class="bi bi-exclamation-triangle me-2"></i>File Not Available Locally
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="text-center mb-3">
+                    <i class="bi bi-cloud-download text-primary" style="font-size: 3rem;"></i>
+                </div>
+                <p id="modalMessage" class="text-center mb-0">
+                    File is not available locally.
+                </p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i>Cancel
+                </button>
+                <button type="button" class="btn btn-primary" id="downloadBtn">
+                    <i class="bi bi-download me-1"></i>Download from Google Drive
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-body text-center p-4">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mb-0" id="loadingMessage">Processing...</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
